@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+ 
+# Build output
+dist/
+dist-ssr/
+build/
+.output/
+.nitro/
+.vinxi/
+ 
+# TanStack / Vite cache
+.tanstack/
+.vite/
+ 
+# TypeScript
+*.tsbuildinfo
+ 
+# Environment variables
+.env
+.env.*
+!.env.example
+ 
+# Logs
+*.log
+logs/
+ 
+# Tests
+coverage/
+ 
+# Linter cache
+.eslintcache
+ 
+# Local files
+*.local
+ 
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+ 
+# OS
+.DS_Store
+Thumbs.db
