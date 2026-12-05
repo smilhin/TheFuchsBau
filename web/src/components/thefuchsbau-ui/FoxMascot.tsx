@@ -1,4 +1,5 @@
 import type React from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface FoxMascotProps {
   className?: string
@@ -9,11 +10,28 @@ export const FoxMascot: React.FC<FoxMascotProps> = ({
   className = '',
   size = 180,
 }) => {
+  const mascotRef = useRef<HTMLDivElement>(null)
+  const [isVisible, setIsVisible] = useState(true)
+
+  useEffect(() => {
+    const mascot = mascotRef.current
+    if (!mascot) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: '80px', threshold: 0.01 },
+    )
+    observer.observe(mascot)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div
-      className={`fox-mascot-wrapper inline-flex items-center justify-center select-none ${className}`}
-      style={{ width: size, height: size }}
+      ref={mascotRef}
+      className={`fox-mascot-wrapper inline-flex aspect-square items-center justify-center select-none ${isVisible ? '' : 'fox-mascot-paused'} ${className}`}
+      style={{ width: `min(100%, ${size}px)` }}
       aria-label="Animated Fox Mascot"
+      role="img"
     >
       <style>{`
         @keyframes fox-head-poise {
@@ -64,72 +82,42 @@ export const FoxMascot: React.FC<FoxMascotProps> = ({
           }
         }
 
-        @keyframes fox-breath {
-          0%, 100% {
-            transform: scaleY(1);
-          }
-          50% {
-            transform: scaleY(1.015);
-          }
-        }
-
-        @keyframes fox-blink {
-          0%, 70%, 100% {
-            transform: scaleY(1);
-          }
-          72% {
-            transform: scaleY(0.08);
-          }
-          74% {
-            transform: scaleY(1);
-          }
-          86% {
-            transform: scaleY(0.08);
-          }
-          88% {
-            transform: scaleY(1);
-          }
-        }
-
         .fox-head-group {
           transform-origin: 125px 86px;
-          animation: fox-head-poise 5s ease-in-out infinite;
+          animation: fox-head-poise 7s ease-in-out infinite;
+          will-change: transform;
         }
 
         .fox-ear-left {
           transform-origin: 122px 56px;
-          animation: fox-ear-left 6.5s ease-in-out infinite;
+          animation: fox-ear-left 8s ease-in-out infinite;
+          will-change: transform;
         }
 
         .fox-ear-right {
           transform-origin: 136px 57px;
-          animation: fox-ear-right 5.8s ease-in-out infinite;
+          animation: fox-ear-right 7.2s ease-in-out infinite;
+          will-change: transform;
         }
 
         .fox-tail-group {
           transform-origin: 94px 164px;
-          animation: fox-tail-sway 5.5s ease-in-out infinite;
+          animation: fox-tail-sway 8s ease-in-out infinite;
+          will-change: transform;
         }
 
-        .fox-body-group {
-          transform-origin: 118px 176px;
-          animation: fox-breath 5s ease-in-out infinite;
+        .fox-mascot-paused * {
+          animation-play-state: paused !important;
         }
 
-        .fox-eye-group {
-          transform-origin: 145.5px 59.5px;
-          animation: fox-blink 6.8s ease-in-out infinite;
-        }
-
-        .fox-mascot-wrapper:hover .fox-head-group {
-          animation-duration: 2.6s;
-        }
-        .fox-mascot-wrapper:hover .fox-ear-left,
-        .fox-mascot-wrapper:hover .fox-ear-right {
-          animation-duration: 2.8s;
-        }
-        .fox-mascot-wrapper:hover .fox-eye-group {
-          animation-duration: 3.6s;
+        @media (prefers-reduced-motion: reduce) {
+          .fox-head-group,
+          .fox-ear-left,
+          .fox-ear-right,
+          .fox-tail-group {
+            animation: none !important;
+            will-change: auto;
+          }
         }
       `}</style>
 
