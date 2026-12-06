@@ -6,7 +6,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from '#/components/ui/navigation-menu'
-import { ThemeToggle } from '#/components/thefuchsbau-ui/ThemeToggle.tsx'
 import { useLanguage } from '#/lib/LanguageContext.tsx'
 
 export function Navbar() {
@@ -17,7 +16,7 @@ export function Navbar() {
   ]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-100 border-b border-border/70 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3">
         <Link
           aria-label={
@@ -76,7 +75,6 @@ export function Navbar() {
           >
             {language === 'de' ? 'EN' : 'DE'}
           </Button>
-          <ThemeToggle />
         </div>
       </div>
     </header>
