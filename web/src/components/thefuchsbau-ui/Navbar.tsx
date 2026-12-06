@@ -28,9 +28,11 @@ export function Navbar() {
           className="group flex shrink-0 items-center gap-2 sm:gap-3"
           to="/"
         >
-          <span className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-red-600 text-xs font-bold tracking-tight text-white shadow-sm shadow-orange-950/30 transition-transform group-hover:-rotate-3 sm:size-9">
-            DS
-          </span>
+          <img
+            alt=""
+            className="size-9 shrink-0 rounded-lg transition-transform group-hover:-rotate-3 sm:size-10"
+            src="/favicon.png"
+          />
           <span className="hidden sm:block">
             <span className="block text-sm font-semibold leading-4 tracking-tight">
               Danyil Smilhin
