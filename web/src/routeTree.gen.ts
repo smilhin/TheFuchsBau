@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as MainRouteImport } from './routes/_main'
 import { Route as MainIndexRouteImport } from './routes/_main/index'
+import { Route as MainAboutmeRouteImport } from './routes/_main/aboutme'
 import { Route as MainPortfolioRouteImport } from './routes/_main/portfolio'
 
 const MainRoute = MainRouteImport.update({
@@ -22,6 +23,11 @@ const MainIndexRoute = MainIndexRouteImport.update({
   path: '/',
   getParentRoute: () => MainRoute,
 } as any)
+const MainAboutmeRoute = MainAboutmeRouteImport.update({
+  id: '/aboutme',
+  path: '/aboutme',
+  getParentRoute: () => MainRoute,
+} as any)
 const MainPortfolioRoute = MainPortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
@@ -30,24 +36,27 @@ const MainPortfolioRoute = MainPortfolioRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof MainIndexRoute
+  '/aboutme': typeof MainAboutmeRoute
   '/portfolio': typeof MainPortfolioRoute
 }
 export interface FileRoutesByTo {
+  '/aboutme': typeof MainAboutmeRoute
   '/portfolio': typeof MainPortfolioRoute
   '/': typeof MainIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_main': typeof MainRouteWithChildren
+  '/_main/aboutme': typeof MainAboutmeRoute
   '/_main/portfolio': typeof MainPortfolioRoute
   '/_main/': typeof MainIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/portfolio'
+  fullPaths: '/' | '/aboutme' | '/portfolio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/portfolio' | '/'
-  id: '__root__' | '/_main' | '/_main/portfolio' | '/_main/'
+  to: '/aboutme' | '/portfolio' | '/'
+  id: '__root__' | '/_main' | '/_main/aboutme' | '/_main/portfolio' | '/_main/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -70,6 +79,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainIndexRouteImport
       parentRoute: typeof MainRoute
     }
+    '/_main/aboutme': {
+      id: '/_main/aboutme'
+      path: '/aboutme'
+      fullPath: '/aboutme'
+      preLoaderRoute: typeof MainAboutmeRouteImport
+      parentRoute: typeof MainRoute
+    }
     '/_main/portfolio': {
       id: '/_main/portfolio'
       path: '/portfolio'
@@ -81,11 +97,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface MainRouteChildren {
+  MainAboutmeRoute: typeof MainAboutmeRoute
   MainPortfolioRoute: typeof MainPortfolioRoute
   MainIndexRoute: typeof MainIndexRoute
 }
 
 const MainRouteChildren: MainRouteChildren = {
+  MainAboutmeRoute: MainAboutmeRoute,
   MainPortfolioRoute: MainPortfolioRoute,
   MainIndexRoute: MainIndexRoute,
 }

@@ -12,6 +12,10 @@ export function Navbar() {
   const { language, toggleLanguage } = useLanguage()
   const links = [
     { label: language === 'de' ? 'Startseite' : 'Home', to: '/' as const },
+    {
+      label: language === 'de' ? 'Über mich' : 'About me',
+      to: '/aboutme' as const,
+    },
     { label: 'Portfolio', to: '/portfolio' as const },
   ]
 
