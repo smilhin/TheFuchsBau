@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowDown, ArrowUpRight, MapPin, Music2, Waves } from 'lucide-react'
 import { Button } from '#/components/ui/button'
-import { FoxMascot } from '#/components/thefuchsbau-ui/FoxMascot.tsx'
+import FoxMascot from '#/components/thefuchsbau-ui/FoxMascot.tsx'
 import { useLanguage } from '#/lib/LanguageContext.tsx'
 
 function Home(): ReactNode {
@@ -94,11 +94,11 @@ function Home(): ReactNode {
           <p className="mb-4 font-mono text-xs tracking-[0.18em] text-primary sm:text-sm sm:tracking-[0.2em]">
             {copy.kicker}
           </p>
-          <h1 className="break-words text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-7xl">
+          <h1 className="wrap-break-word text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-7xl">
             {copy.greeting}
             <span className="text-primary">.</span>
             <br />
-            <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
               {copy.role}
             </span>
           </h1>
@@ -108,7 +108,7 @@ function Home(): ReactNode {
           <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-3">
             <Button
               nativeButton={false}
-              className="h-10 gap-2 bg-gradient-to-r from-orange-500 via-orange-600 to-red-600 px-4 text-white hover:opacity-90 sm:h-11 sm:px-5"
+              className="h-10 gap-2 bg-linear-to-r from-orange-500 via-orange-600 to-red-600 px-4 text-white hover:opacity-90 sm:h-11 sm:px-5"
               render={<a href="mailto:smilhindanyil@gmail.com" />}
             >
               {copy.contact} <ArrowUpRight size={16} strokeWidth={1.75} />

@@ -385,7 +385,7 @@ function PeekingFox({ play }: { play: boolean }): ReactNode {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute left-5 top-0 z-0 h-[4.5rem] w-24 sm:left-16 sm:h-[6.5rem] sm:w-[8.67rem]"
+      className="pointer-events-none absolute left-5 top-0 z-0 h-18 w-24 sm:left-16 sm:h-26 sm:w-[8.67rem]"
       data-play={play}
     >
       <style>{foxStyles}</style>
@@ -539,7 +539,7 @@ function Timeline({ items }: { items: TimelineItem[] }): ReactNode {
       {items.map((item) => (
         <li className="relative" key={`${item.title}-${item.period}`}>
           <span
-            className={`absolute -left-[1.6rem] top-6 size-2.5 rounded-full border-2 border-background sm:-left-[2.35rem] ${
+            className={`absolute left-[-1.6rem] top-6 size-2.5 rounded-full border-2 border-background sm:left-[-2.35rem] ${
               item.isPrimary ? 'bg-primary' : 'bg-muted-foreground/60'
             }`}
           />
@@ -611,11 +611,11 @@ function AboutMe(): ReactNode {
     >
       {/* Intro */}
       <section className="relative isolate overflow-hidden rounded-2xl border border-border bg-background px-5 py-10 sm:rounded-3xl sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-        <div className="pointer-events-none absolute -right-20 -top-20 -z-10 size-80 rounded-full bg-orange-500/10 blur-3xl sm:size-[30rem]" />
+        <div className="pointer-events-none absolute -right-20 -top-20 -z-10 size-80 rounded-full bg-orange-500/10 blur-3xl sm:size-120" />
         <div className="max-w-3xl">
           <p className="text-sm font-medium text-primary">{copy.kicker}</p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:mt-5 sm:text-6xl lg:text-7xl">
-            <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
               {copy.title}
             </span>
           </h1>
@@ -624,7 +624,7 @@ function AboutMe(): ReactNode {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-3">
             <Button
-              className="h-10 gap-2 bg-gradient-to-r from-orange-500 via-orange-600 to-red-600 px-4 text-white hover:opacity-90 sm:h-11 sm:px-5"
+              className="h-10 gap-2 bg-linear-to-r from-orange-500 via-orange-600 to-red-600 px-4 text-white hover:opacity-90 sm:h-11 sm:px-5"
               nativeButton={false}
               render={<Link to="/portfolio" />}
             >
@@ -680,7 +680,7 @@ function AboutMe(): ReactNode {
 
       {/* Skills, with the fox peeking over the card */}
       <section aria-labelledby="skills-heading" ref={skillsRef}>
-        <div className="relative pt-[4.5rem] sm:pt-[6.5rem]">
+        <div className="relative pt-18 sm:pt-26">
           <PeekingFox play={foxPlay} />
           <div className="relative isolate z-10 overflow-hidden rounded-2xl border border-border bg-card px-5 py-8 sm:rounded-3xl sm:px-10 sm:py-12">
             <div className="pointer-events-none absolute -left-16 -top-20 -z-10 size-64 rounded-full bg-orange-500/[0.07] blur-3xl" />

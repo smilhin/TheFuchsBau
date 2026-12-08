@@ -5,6 +5,7 @@ import type {
   ReactNode,
 } from 'react'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { createFileRoute } from '@tanstack/react-router'
 import {
   ArrowUpRight,
@@ -15,8 +16,12 @@ import {
   Code2,
   GitFork,
   Globe2,
+  Images,
   Lock,
+  ShieldCheck,
   Star,
+  Trophy,
+  X,
 } from 'lucide-react'
 import { Badge } from '#/components/ui/badge.tsx'
 import { Button } from '#/components/ui/button.tsx'
@@ -48,6 +53,7 @@ type Copy = {
   kicker: string
   title: string
   intro: string
+  award: string
   profile: string
   heading: string
   count: (total: number) => string
@@ -67,6 +73,12 @@ type Copy = {
   next: string
   live: (current: number, total: number, name: string) => string
   footer: string
+  gallery: string
+  galleryClose: string
+  galleryTitle: string
+  galleryNoteTitle: string
+  galleryNote: string
+  galleryHint: string
 }
 
 const copies: Record<Lang, Copy> = {
@@ -75,6 +87,7 @@ const copies: Record<Lang, Copy> = {
     title: 'Meine Projekte.',
     intro:
       'Ein paar Projekte, an denen ich gearbeitet habe. Den meisten Code gibt es öffentlich auf GitHub. Nur LiRa ist die Ausnahme: Das Projekt ist privat, deshalb gibt es dazu keinen Link.',
+    award: '1. Platz beim Codeburg Hackathon 2026',
     profile: 'Alle Repositories auf GitHub',
     heading: 'GitHub-Projekte',
     count: (total) => `${total} Projekte`,
@@ -95,12 +108,20 @@ const copies: Record<Lang, Copy> = {
     live: (current, total, name) => `Projekt ${current} von ${total}: ${name}`,
     footer:
       'Mehr Projekte und Quellcode auf GitHub. LiRa taucht dort nicht auf, weil das Repository privat ist.',
+    gallery: 'Screenshots ansehen',
+    galleryClose: 'Schließen',
+    galleryTitle: 'LiRa – Einblicke',
+    galleryNoteTitle: 'Hinweis zum Datenschutz',
+    galleryNote:
+      'Aus Datenschutzgründen kann ich nur diese wenigen, eingeschränkten Screenshots zeigen. Ich habe hauptsächlich am Frontend gearbeitet, mich aber auch ein Stück weit mit dem Backend und der CAD-Anwendung beschäftigt, die den digitalen Zwilling darstellt.',
+    galleryHint: 'Für Einblicke auf das Symbol klicken',
   },
   en: {
     kicker: 'Portfolio',
     title: 'My projects.',
     intro:
       "A few projects I've worked on. Most of the code is public on GitHub. LiRa is the exception: it's a private project, so there's no link to its code.",
+    award: '1st place at the Codeburg Hackathon 2026',
     profile: 'All repositories on GitHub',
     heading: 'GitHub projects',
     count: (total) => `${total} projects`,
@@ -122,6 +143,13 @@ const copies: Record<Lang, Copy> = {
     live: (current, total, name) => `Project ${current} of ${total}: ${name}`,
     footer:
       'More projects and source code on GitHub. LiRa is not listed there because its repository is private.',
+    gallery: 'View screenshots',
+    galleryClose: 'Close',
+    galleryTitle: 'LiRa – Screenshots',
+    galleryNoteTitle: 'Data protection note',
+    galleryNote:
+      'For data protection reasons I can only show these few, limited screenshots. I mainly worked on the frontend, but also touched the backend and the CAD application that visualizes the digital twin.',
+    galleryHint: 'Click the icon for a look inside',
   },
 }
 
@@ -171,6 +199,30 @@ const liraProject: Repository = {
   ],
 }
 
+const liraImages: { src: string; alt: Record<Lang, string> }[] = [
+  {
+    src: '/lira_profile.png',
+    alt: {
+      de: 'LiRa: Liegenschaftsprofil',
+      en: 'LiRa: property profile',
+    },
+  },
+  {
+    src: '/lira_zwilling.png',
+    alt: {
+      de: 'LiRa: Digitaler Zwilling in der CAD-Anwendung',
+      en: 'LiRa: digital twin in the CAD application',
+    },
+  },
+  {
+    src: '/lira_anlagen.png',
+    alt: {
+      de: 'LiRa: Anlagenübersicht',
+      en: 'LiRa: equipment overview',
+    },
+  },
+]
+
 const fallbackRepository: Repository = {
   id: 0,
   name: 'GangleBot',
@@ -193,8 +245,8 @@ function readmeExcerpt(markdown: string): string {
       part
         .replace(/^\s*#+\s*.*/gm, '')
         .replace(/^\s*>\s?/gm, '')
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/!\[[^\]]*]\([^)]*\)/g, '')
+        .replace(/\[([^\]]+)]\([^)]*\)/g, '$1')
         .replace(/`([^`]+)`/g, '$1')
         .replace(/[*_~#]/g, '')
         .replace(/<[^>]+>/g, '')
@@ -326,7 +378,7 @@ function PeekingFox(): ReactNode {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute right-5 top-0 z-0 h-[4.5rem] w-24 sm:right-16 sm:h-[6.5rem] sm:w-[8.67rem]"
+      className="pointer-events-none absolute right-5 top-0 z-0 h-18 w-24 sm:right-16 sm:h-26 sm:w-[8.67rem]"
     >
       <style>{foxStyles}</style>
       <div className="fox-rise h-full w-full">
@@ -465,9 +517,164 @@ function PeekingFox(): ReactNode {
   )
 }
 
-/* ------------------------------------------------------------------ */
-/* Cards and deck                                                      */
-/* ------------------------------------------------------------------ */
+function LiraGallery({ copy, lang }: { copy: Copy; lang: Lang }): ReactNode {
+  const [open, setOpen] = useState(false)
+  const [index, setIndex] = useState(0)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const swipeStart = useRef<number | null>(null)
+  const total = liraImages.length
+
+  const go = (next: number) => setIndex(Math.max(0, Math.min(total - 1, next)))
+
+  useEffect(() => {
+    if (!open) return undefined
+    const previousOverflow = document.body.style.overflow
+    const trigger = triggerRef.current
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    return () => {
+      document.body.style.overflow = previousOverflow
+      trigger?.focus()
+    }
+  }, [open])
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    event.stopPropagation()
+    if (event.key === 'Escape') setOpen(false)
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      go(index + 1)
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      go(index - 1)
+    }
+  }
+
+  const current = liraImages[index]
+
+  return (
+    <>
+      <Button
+        aria-label={copy.gallery}
+        onClick={() => {
+          setIndex(0)
+          setOpen(true)
+        }}
+        ref={triggerRef}
+        size="icon"
+        title={copy.gallery}
+        type="button"
+        variant="outline"
+      >
+        <Images size={18} strokeWidth={1.75} />
+      </Button>
+
+      {open &&
+        createPortal(
+          <div
+            aria-label={copy.galleryTitle}
+            aria-modal="true"
+            className="fixed inset-0 z-100 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+            lang={lang}
+            onClick={(event) => {
+              event.stopPropagation()
+              if (event.target === event.currentTarget) setOpen(false)
+            }}
+            onKeyDown={onKeyDown}
+            onPointerDown={(event) => {
+              event.stopPropagation()
+              const target = event.target as HTMLElement
+              swipeStart.current = target.closest('button,a')
+                ? null
+                : event.clientX
+            }}
+            onPointerUp={(event) => {
+              event.stopPropagation()
+              if (swipeStart.current === null) return
+              const delta = event.clientX - swipeStart.current
+              swipeStart.current = null
+              if (Math.abs(delta) > 60) go(index + (delta < 0 ? 1 : -1))
+            }}
+            role="dialog"
+          >
+            <div className="flex max-h-full w-full max-w-4xl flex-col gap-4 overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-2xl sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
+                  {copy.galleryTitle}
+                </h3>
+                <Button
+                  aria-label={copy.galleryClose}
+                  onClick={() => setOpen(false)}
+                  ref={closeRef}
+                  size="icon"
+                  type="button"
+                  variant="ghost"
+                >
+                  <X size={18} strokeWidth={1.75} />
+                </Button>
+              </div>
+
+              <div className="flex items-center justify-center rounded-lg border border-border bg-background">
+                <img
+                  alt={current.alt[lang]}
+                  className="max-h-[55vh] w-full select-none object-contain"
+                  draggable={false}
+                  key={current.src}
+                  src={current.src}
+                />
+              </div>
+
+              <div className="flex items-center justify-center gap-5">
+                <Button
+                  aria-label={copy.previous}
+                  disabled={index === 0}
+                  onClick={() => go(index - 1)}
+                  size="icon"
+                  type="button"
+                  variant="outline"
+                >
+                  <ChevronLeft size={18} strokeWidth={1.75} />
+                </Button>
+                <span className="min-w-14 text-center font-mono text-sm tabular-nums text-muted-foreground">
+                  {index + 1} / {total}
+                </span>
+                <Button
+                  aria-label={copy.next}
+                  disabled={index === total - 1}
+                  onClick={() => go(index + 1)}
+                  size="icon"
+                  type="button"
+                  variant="outline"
+                >
+                  <ChevronRight size={18} strokeWidth={1.75} />
+                </Button>
+              </div>
+              <p className="text-center text-sm text-muted-foreground">
+                {current.alt[lang]}
+              </p>
+
+              <div className="flex items-start gap-3 rounded-lg border border-border bg-background p-3 sm:p-4">
+                <ShieldCheck
+                  className="mt-0.5 shrink-0 text-primary"
+                  size={18}
+                  strokeWidth={1.75}
+                />
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">{copy.galleryNoteTitle}</p>
+                  <p className="text-sm leading-6 text-muted-foreground">
+                    {copy.galleryNote}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
+  )
+}
 
 function RepoStats({
   repo,
@@ -561,12 +768,20 @@ function ProjectCard({
               )}
             </span>
             {isLira ? (
-              <div className="flex items-center gap-2">
-                <Badge>{copy.featured}</Badge>
-                <Badge className="gap-1" variant="outline">
-                  <Lock size={12} strokeWidth={1.75} />
-                  {copy.privateLabel}
-                </Badge>
+              <div className="flex flex-col items-end gap-3">
+                <div className="flex items-center gap-2">
+                  <Badge>{copy.featured}</Badge>
+                  <Badge className="gap-1" variant="outline">
+                    <Lock size={12} strokeWidth={1.75} />
+                    {copy.privateLabel}
+                  </Badge>
+                </div>
+                <div className="flex items-center gap-3">
+                  <p className="max-w-32 text-right text-xs leading-4 text-muted-foreground sm:max-w-44 sm:text-sm sm:leading-5">
+                    {copy.galleryHint}
+                  </p>
+                  <LiraGallery copy={copy} lang={lang} />
+                </div>
               </div>
             ) : (
               updated && (
@@ -582,11 +797,17 @@ function ProjectCard({
           <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
             {repo.full_name}
           </p>
+          {isLira && (
+            <p className="mt-3 inline-flex w-fit items-center gap-2 rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary sm:text-sm">
+              <Trophy size={16} strokeWidth={1.75} />
+              {copy.award}
+            </p>
+          )}
         </CardHeader>
 
         <CardContent className="flex min-h-0 flex-1 flex-col px-5 pb-5 sm:px-7 sm:pb-6">
           <div
-            className="mt-4 min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-2 [scrollbar-width:thin] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-4 min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-2 scrollbar-thin focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             data-no-swipe=""
             tabIndex={active ? 0 : -1}
           >
@@ -608,7 +829,7 @@ function ProjectCard({
                   key={feature}
                 >
                   <Check
-                    className="mt-[3px] shrink-0 text-primary sm:mt-1"
+                    className="mt-0.75 shrink-0 text-primary sm:mt-1"
                     size={14}
                     strokeWidth={1.75}
                   />
@@ -642,7 +863,7 @@ function ProjectCard({
               <>
                 <RepoStats copy={copy} repo={repo} />
                 <Button
-                  className="shrink-0 gap-1.5 bg-gradient-to-r from-orange-500 via-orange-600 to-red-600 text-white hover:opacity-90"
+                  className="shrink-0 gap-1.5 bg-linear-to-r from-orange-500 via-orange-600 to-red-600 text-white hover:opacity-90"
                   nativeButton={false}
                   render={
                     <a href={repo.html_url} rel="noreferrer" target="_blank" />
@@ -661,11 +882,6 @@ function ProjectCard({
   )
 }
 
-/**
- * offset < 0  card already dealt: parked off to the left
- * offset = 0  top of the deck
- * offset > 0  waiting underneath, fanned out slightly
- */
 function deckStyle(offset: number): CSSProperties {
   if (offset < 0) {
     return {
@@ -778,15 +994,15 @@ function Portfolio(): ReactNode {
       className="mx-auto max-w-6xl pb-12 text-foreground sm:pb-20"
       lang={lang}
     >
-      <div className="relative pt-[4.5rem] sm:pt-[6.5rem]">
+      <div className="relative pt-18 sm:pt-26">
         <PeekingFox />
         <section className="relative isolate z-10 overflow-hidden rounded-2xl border border-border bg-background px-5 py-10 sm:rounded-3xl sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="pointer-events-none absolute -right-20 -top-20 -z-10 size-80 rounded-full bg-orange-500/10 blur-3xl sm:size-[30rem]" />
+          <div className="pointer-events-none absolute -right-20 -top-20 -z-10 size-80 rounded-full bg-orange-500/10 blur-3xl sm:size-120" />
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-primary">{copy.kicker}</p>
             <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:mt-5 sm:text-6xl lg:text-7xl">
               {titleWords.slice(0, -1).join(' ')}{' '}
-              <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
                 {titleWords.at(-1)}
               </span>
             </h1>
@@ -795,7 +1011,7 @@ function Portfolio(): ReactNode {
             </p>
             <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
               <Button
-                className="h-10 gap-2 bg-gradient-to-r from-orange-500 via-orange-600 to-red-600 px-4 text-white hover:opacity-90 sm:h-11 sm:px-5"
+                className="h-10 gap-2 bg-linear-to-r from-orange-500 via-orange-600 to-red-600 px-4 text-white hover:opacity-90 sm:h-11 sm:px-5"
                 nativeButton={false}
                 render={
                   <a href={profileUrl} rel="noreferrer" target="_blank" />
@@ -851,7 +1067,7 @@ function Portfolio(): ReactNode {
           role="group"
           tabIndex={0}
         >
-          <div className="relative isolate mb-12 h-[38rem] sm:h-[36rem]">
+          <div className="relative isolate mb-12 h-152 sm:h-144">
             {displayedRepositories.map((repo, index) => {
               const offset = index - active
               return (

@@ -54,7 +54,7 @@ export function Navbar() {
               {links.map((item) => (
                 <NavigationMenuItem key={item.to}>
                   <NavigationMenuLink
-                    className="rounded-lg px-2.5 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground data-[active]:bg-muted data-[active]:text-primary sm:px-4 sm:text-sm"
+                    className="rounded-lg px-2.5 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground data-active:bg-muted data-active:text-primary sm:px-4 sm:text-sm"
                     render={
                       <Link
                         activeProps={{ 'data-active': true }}
