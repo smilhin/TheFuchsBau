@@ -6,6 +6,7 @@ import {
   BookOpen,
   Briefcase,
   Cpu,
+  Database,
   FlaskConical,
   Globe2,
   GraduationCap,
@@ -67,11 +68,11 @@ const iconProps = { size: 18, strokeWidth: 1.75 } as const
 const copies: Record<Lang, Copy> = {
   de: {
     kicker: 'Über mich',
-    title: 'Mein Weg bis hierher.',
+    title: 'Informatikstudent und Webentwickler.',
     intro:
-      'Informatikstudent in Coburg, Praktikant in der Webentwicklung und neugierig auf alles, was mit sicherer Software zu tun hat. Hier steht, was ich gelernt habe und womit ich arbeite.',
+      'Ich studiere Informatik in Coburg und baue Webanwendungen. Mich reizt vor allem die Frage, wie man sie sicher macht. Unten steht, was ich gelernt habe und womit ich arbeite.',
     portfolio: 'Meine Projekte',
-    contact: 'Schreib mir',
+    contact: 'Kontakt',
     educationTitle: 'Ausbildung',
     education: [
       {
@@ -113,7 +114,14 @@ const copies: Record<Lang, Copy> = {
       {
         label: 'Web & Frontend',
         icon: <Globe2 {...iconProps} />,
-        items: ['TypeScript', 'JavaScript', 'React', 'HTML5', 'CSS3'],
+        items: [
+          'TypeScript',
+          'JavaScript',
+          'React',
+          'ASP.NET Core',
+          'HTML5',
+          'CSS3',
+        ],
       },
       {
         label: 'Testing & DevOps',
@@ -130,33 +138,28 @@ const copies: Record<Lang, Copy> = {
       {
         label: 'Programmiersprachen',
         icon: <Terminal {...iconProps} />,
-        items: ['Python', 'Rust', 'C/C++'],
+        items: ['Python', 'Rust', 'C/C++', 'C#'],
       },
       {
-        label: 'IT-Sicherheit',
+        label: 'Datenbanken',
+        icon: <Database {...iconProps} />,
+        items: ['PostgreSQL', 'MySQL'],
+      },
+      {
+        label: 'Web IT security',
         icon: <ShieldCheck {...iconProps} />,
         items: [
-          'Secure Software Engineering',
-          'Defensive Security Mechanisms',
-          'Kryptographie',
+          'Authentication & authorization',
+          'Input validation',
+          'TLS',
+          'Nmap, wireshark',
+          'Cryptography',
         ],
-      },
-      {
-        label: 'Embedded & Hardware',
-        icon: <Cpu {...iconProps} />,
-        items: ['STM32', 'Embedded Systems'],
       },
       {
         label: 'Systeme & Tools',
         icon: <Terminal {...iconProps} />,
-        items: [
-          'Linux',
-          'Windows',
-          'JetBrains IDEs',
-          'VS Code',
-          'Vim',
-          'Power BI',
-        ],
+        items: ['Linux', 'Windows', 'JetBrains IDEs', 'VS Code', 'Vim'],
       },
     ],
     languagesTitle: 'Sprachen',
@@ -179,11 +182,11 @@ const copies: Record<Lang, Copy> = {
   },
   en: {
     kicker: 'About me',
-    title: 'How I got here.',
+    title: 'Student and web developer.',
     intro:
-      'Informatics student in Coburg, web development intern, and curious about everything around secure software. Here is what I have learned and what I work with.',
+      "I study informatics in Coburg and build web applications. What I enjoy most is figuring out how to make them secure. Below is what I've learned and what I work with.",
     portfolio: 'My projects',
-    contact: 'Say hello',
+    contact: 'Contact',
     educationTitle: 'Education',
     education: [
       {
@@ -225,7 +228,14 @@ const copies: Record<Lang, Copy> = {
       {
         label: 'Web & frontend',
         icon: <Globe2 {...iconProps} />,
-        items: ['TypeScript', 'JavaScript', 'React', 'HTML5', 'CSS3'],
+        items: [
+          'TypeScript',
+          'JavaScript',
+          'React',
+          'ASP.NET Core',
+          'HTML5',
+          'CSS3',
+        ],
       },
       {
         label: 'Testing & DevOps',
@@ -242,33 +252,28 @@ const copies: Record<Lang, Copy> = {
       {
         label: 'Programming languages',
         icon: <Terminal {...iconProps} />,
-        items: ['Python', 'Rust', 'C/C++'],
+        items: ['Python', 'Rust', 'C/C++', 'C#'],
       },
       {
-        label: 'IT security',
+        label: 'Databases',
+        icon: <Database {...iconProps} />,
+        items: ['PostgreSQL', 'MySQL'],
+      },
+      {
+        label: 'Web IT security',
         icon: <ShieldCheck {...iconProps} />,
         items: [
-          'Secure software engineering',
-          'Defensive security mechanisms',
+          'Authentication & authorization',
+          'Input validation',
+          'TLS',
+          'Nmap, wireshark',
           'Cryptography',
         ],
       },
       {
-        label: 'Embedded & hardware',
-        icon: <Cpu {...iconProps} />,
-        items: ['STM32', 'Embedded systems'],
-      },
-      {
         label: 'Systems & tools',
         icon: <Terminal {...iconProps} />,
-        items: [
-          'Linux',
-          'Windows',
-          'JetBrains IDEs',
-          'VS Code',
-          'Vim',
-          'Power BI',
-        ],
+        items: ['Linux', 'Windows', 'JetBrains IDEs', 'VS Code', 'Vim'],
       },
     ],
     languagesTitle: 'Languages',
