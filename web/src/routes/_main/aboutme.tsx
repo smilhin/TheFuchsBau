@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   BookOpen,
   Briefcase,
-  Cpu,
   Database,
   FlaskConical,
   Globe2,
@@ -27,6 +26,7 @@ type TimelineItem = {
   period: string
   title: string
   place: string
+  isPrimary?: boolean
   body?: string
   bullets?: string[]
 }
@@ -76,9 +76,16 @@ const copies: Record<Lang, Copy> = {
     educationTitle: 'Ausbildung',
     education: [
       {
-        period: '10/2023 – 07/2027 (voraussichtlich)',
+        period: 'ab 10/2027 (geplant)',
+        title: 'Data Science (M.Sc.)',
+        place: 'Hochschule Coburg',
+        body: 'Geplanter Master im direkten Anschluss an den Bachelor.',
+      },
+      {
+        period: '10/2023 – 07/2027',
         title: 'Informatik (B.Sc.)',
         place: 'Hochschule Coburg',
+        isPrimary: true,
         body: 'Schwerpunkte: Computernetze, Secure Software Engineering, Defensive Security Mechanisms, IT-Sicherheit / Kryptographie, Web-Programmierung.',
       },
       {
@@ -99,6 +106,7 @@ const copies: Record<Lang, Copy> = {
         period: '10/2025 – 02/2026',
         title: 'Praktikant Webentwicklung',
         place: 'wemogy GmbH',
+        isPrimary: true,
         bullets: [
           'Benutzeroberflächen im Frontend mit TypeScript und React entwickelt',
           'End-to-End-Tests mit Playwright für nahezu die gesamte Anwendung VAULO geschrieben',
@@ -190,9 +198,16 @@ const copies: Record<Lang, Copy> = {
     educationTitle: 'Education',
     education: [
       {
-        period: '10/2023 – 07/2027 (expected)',
+        period: 'from 10/2027 (planned)',
+        title: 'Data Science (M.Sc.)',
+        place: 'Coburg University of Applied Sciences',
+        body: 'Planned master’s degree directly after the bachelor’s.',
+      },
+      {
+        period: '10/2023 – 07/2027',
         title: 'Informatics (B.Sc.)',
         place: 'Coburg University of Applied Sciences',
+        isPrimary: true,
         body: 'Focus areas: computer networks, secure software engineering, defensive security mechanisms, IT security / cryptography, web programming.',
       },
       {
@@ -213,6 +228,7 @@ const copies: Record<Lang, Copy> = {
         period: '10/2025 – 02/2026',
         title: 'Web development intern',
         place: 'wemogy GmbH',
+        isPrimary: true,
         bullets: [
           'Built frontend user interfaces with TypeScript and React',
           'Wrote Playwright end-to-end tests covering nearly the entire VAULO application',
@@ -295,10 +311,6 @@ const copies: Record<Lang, Copy> = {
     footer: 'You can find more of my work in the portfolio.',
   },
 }
-
-/* ------------------------------------------------------------------ */
-/* Peeking fox                                                         */
-/* ------------------------------------------------------------------ */
 
 const foxStyles = `
 @keyframes abt-fox-rise {
@@ -502,10 +514,6 @@ function PeekingFox({ play }: { play: boolean }): ReactNode {
   )
 }
 
-/* ------------------------------------------------------------------ */
-/* Building blocks                                                     */
-/* ------------------------------------------------------------------ */
-
 function SectionHeading({
   icon,
   children,
@@ -528,11 +536,11 @@ function SectionHeading({
 function Timeline({ items }: { items: TimelineItem[] }): ReactNode {
   return (
     <ol className="relative space-y-4 border-l border-border pl-5 sm:space-y-5 sm:pl-8">
-      {items.map((item, index) => (
+      {items.map((item) => (
         <li className="relative" key={`${item.title}-${item.period}`}>
           <span
             className={`absolute -left-[1.6rem] top-6 size-2.5 rounded-full border-2 border-background sm:-left-[2.35rem] ${
-              index === 0 ? 'bg-primary' : 'bg-muted-foreground/60'
+              item.isPrimary ? 'bg-primary' : 'bg-muted-foreground/60'
             }`}
           />
           <article className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-orange-500/40 sm:p-7">
