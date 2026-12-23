@@ -20,41 +20,30 @@ export function Navbar() {
   ]
 
   return (
-    <header className="sticky top-0 z-100 border-b border-border/70 bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3">
+    <header className="sticky top-0 z-100 border-b border-border bg-background">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
         <Link
           aria-label={
             language === 'de'
               ? 'Danyil Smilhin, Startseite'
               : 'Danyil Smilhin, home'
           }
-          className="group flex shrink-0 items-center gap-2 sm:gap-3"
+          className="flex shrink-0 items-center gap-3 rounded-md max-[359px]:hidden focus-visible:outline-2 focus-visible:outline-ring"
           to="/"
         >
-          <img
-            alt=""
-            className="size-9 shrink-0 rounded-lg transition-transform group-hover:-rotate-3 sm:size-10"
-            src="/favicon.png"
-          />
-          <span className="hidden sm:block">
-            <span className="block text-sm font-semibold leading-4 tracking-tight">
-              Danyil Smilhin
-            </span>
-            <span className="mt-1 block font-mono text-[10px] tracking-[0.16em] text-muted-foreground">
-              {language === 'de'
-                ? 'INFORMATIK · COBURG'
-                : 'INFORMATICS · COBURG'}
-            </span>
+          <img alt="" className="size-8 rounded-md" src="/favicon.png" />
+          <span className="hidden text-sm font-semibold tracking-tight sm:block">
+            Danyil Smilhin
           </span>
         </Link>
 
-        <div className="flex min-w-0 items-center gap-1 sm:gap-2">
-          <NavigationMenu>
-            <NavigationMenuList className="gap-0.5 rounded-xl border border-border bg-card/70 p-0.5 sm:gap-1 sm:p-1">
+        <div className="flex h-full min-w-0 items-center gap-2 sm:gap-6">
+          <NavigationMenu className="h-full">
+            <NavigationMenuList className="h-full gap-0 sm:gap-2">
               {links.map((item) => (
-                <NavigationMenuItem key={item.to}>
+                <NavigationMenuItem className="h-full" key={item.to}>
                   <NavigationMenuLink
-                    className="rounded-lg px-2.5 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground data-active:bg-muted data-active:text-primary sm:px-4 sm:text-sm"
+                    className="h-full rounded-none border-y-2 border-transparent px-1.5 text-[13px] whitespace-nowrap text-muted-foreground hover:bg-transparent hover:text-foreground focus:bg-transparent data-active:border-b-primary data-active:bg-transparent data-active:text-foreground data-active:hover:bg-transparent data-active:focus:bg-transparent sm:px-3 sm:text-sm"
                     render={
                       <Link
                         activeProps={{ 'data-active': true }}
@@ -72,9 +61,8 @@ export function Navbar() {
             aria-label={
               language === 'de' ? 'Switch to English' : 'Auf Deutsch wechseln'
             }
-            className="h-8 min-w-9 px-2 font-mono text-xs sm:h-9 sm:px-2.5"
+            className="min-w-9 font-mono text-xs"
             onClick={toggleLanguage}
-            size="sm"
             variant="outline"
           >
             {language === 'de' ? 'EN' : 'DE'}

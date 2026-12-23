@@ -7,19 +7,9 @@ import {
 } from '@tanstack/react-router'
 import appCss from '../styles.css?url'
 
-const themeScript = `
-(function () {
-  try {
-    var t = localStorage.getItem('theme') || 'system';
-    var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', dark);
-  } catch (e) {}
-})();
-`
-
 function RootComponent(): ReactNode {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html className="dark" lang="en">
       <head>
         <HeadContent />
       </head>
@@ -50,7 +40,6 @@ export const Route = createRootRoute({
         sizes: '256x256',
       },
     ],
-    scripts: [{ children: themeScript }],
   }),
   component: RootComponent,
 })

@@ -206,15 +206,7 @@ export const FoxMascot: React.FC<FoxMascotProps> = ({
             <stop offset="55%" stopColor="#FF851B" />
             <stop offset="100%" stopColor="#EB3E36" />
           </linearGradient>
-
-          <radialGradient id="foxAmbientGlow" cx="52%" cy="54%" r="46%">
-            <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.16" />
-            <stop offset="65%" stopColor="#E62E4D" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
         </defs>
-
-        <circle cx="104" cy="106" r="84" fill="url(#foxAmbientGlow)" />
 
         <ellipse
           cx="108"
@@ -224,15 +216,6 @@ export const FoxMascot: React.FC<FoxMascotProps> = ({
           fill="#000000"
           fillOpacity="0.45"
         />
-        <ellipse
-          cx="108"
-          cy="179"
-          rx="36"
-          ry="3"
-          fill="#FF5E1A"
-          fillOpacity="0.14"
-        />
-
         <g className="fox-tail-group">
           <path
             d="M96 173C60 182 32 152 38 112C43 82 68 62 64 38C62 29 55 24 47 23C65 16 86 24 94 44C103 66 94 94 82 118C73 136 78 156 98 164L96 173Z"
